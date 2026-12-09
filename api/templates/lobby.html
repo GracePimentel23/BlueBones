@@ -1,0 +1,86 @@
+{{/*
+  api/templates/lobby.html
+
+  Online players, lobby chat, stats, the leaderboard and history.
+*/}}
+
+{{define "content"}}
+{{template "topbar" .}}
+<main class="lobby">
+  <section class="panel players-panel" aria-labelledby="players-h">
+    <header class="panel-head">
+      <h2 id="players-h">Players online</h2>
+      <span class="badge" id="online-count">0</span>
+    </header>
+    <ul id="player-list" class="player-list" aria-live="polite"></ul>
+    <p id="players-empty" class="empty" hidden>Nobody else is here yet. Open another browser and log in as a second player to try it out.</p>
+  </section>
+
+  <section class="panel chat-panel" aria-labelledby="chat-h">
+    <header class="panel-head">
+      <h2 id="chat-h">Lobby chat</h2>
+    </header>
+    <div class="chat" id="chat"></div>
+  </section>
+
+  <aside class="side-col">
+    <section class="panel" aria-labelledby="stats-h">
+      <header class="panel-head"><h2 id="stats-h">Your stats</h2></header>
+      <dl class="stats-grid" id="stats">
+        <div><dt>Played</dt><dd data-stat="gamesPlayed">-</dd></div>
+        <div><dt>Wins</dt><dd data-stat="wins">-</dd></div>
+        <div><dt>Win rate</dt><dd data-stat="winRate">-</dd></div>
+        <div><dt>Points</dt><dd data-stat="totalPoints">-</dd></div>
+        <div><dt>Streak</dt><dd data-stat="currentStreak">-</dd></div>
+        <div><dt>Best</dt><dd data-stat="bestStreak">-</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="lb-h">
+      <header class="panel-head"><h2 id="lb-h">Leaderboard</h2></header>
+      <ol id="leaderboard" class="leaderboard"></ol>
+      <p id="leaderboard-empty" class="empty" hidden>No finished games yet.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="hist-h">
+      <header class="panel-head">
+        <h2 id="hist-h">Recent games</h2>
+        <div class="pager">
+          <button type="button" class="btn btn-ghost btn-xs" id="hist-prev" aria-label="Newer games">‹</button>
+          <span id="hist-page" class="muted small">1/1</span>
+          <button type="button" class="btn btn-ghost btn-xs" id="hist-next" aria-label="Older games">›</button>
+        </div>
+      </header>
+      <ul id="history" class="history"></ul>
+      <p id="history-empty" class="empty" hidden>Your finished games will show up here.</p>
+    </section>
+  </aside>
+</main>
+
+<div id="outgoing" class="outgoing-banner" hidden>
+  <span class="spinner" aria-hidden="true"></span>
+  <span id="outgoing-text"></span>
+  <span id="outgoing-timer" class="timer-pill"></span>
+  <button type="button" class="btn btn-ghost btn-sm" id="outgoing-cancel">Cancel</button>
+</div>
+
+<dialog id="challenge-dialog" class="modal" aria-labelledby="challenge-title">
+  <div class="modal-body">
+    <svg class="modal-icon" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="10" y="4" width="44" height="56" rx="8" class="mi-face"/>
+      <line x1="16" y1="32" x2="48" y2="32" class="mi-line"/>
+      <circle cx="22" cy="14" r="3.5" class="mi-pip"/><circle cx="42" cy="22" r="3.5" class="mi-pip"/>
+      <circle cx="32" cy="46" r="3.5" class="mi-pip"/>
+    </svg>
+    <h2 id="challenge-title"></h2>
+    <p class="muted">Accept to start a game right away.</p>
+    <div class="countdown"><div class="countdown-bar" id="challenge-bar"></div></div>
+    <p class="muted small"><span id="challenge-timer"></span> seconds left</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="challenge-decline">Decline</button>
+      <button type="button" class="btn btn-primary" id="challenge-accept">Accept</button>
+    </div>
+  </div>
+</dialog>
+{{end}}
+{{define "scripts"}}<script type="module" src="/public/js/lobby.js"></script>{{end}}

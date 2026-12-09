@@ -1,0 +1,32 @@
+{{/*
+  api/templates/login.html
+
+  The sign-in form with the animated tile picture.
+*/}}
+
+{{define "content"}}
+<main class="auth-shell">
+  <div class="auth-art" aria-hidden="true">
+    <svg viewBox="0 0 400 300" class="hero-tiles" id="hero-tiles"></svg>
+  </div>
+  <section class="card auth-card">
+    {{template "brand" .}}
+    <h1>Welcome back</h1>
+    <p class="muted">Log in to find an opponent and play.</p>
+    <form id="login-form" novalidate>
+      <div id="form-error" class="form-error" role="alert" hidden></div>
+      <label class="field">
+        <span>Username</span>
+        <input name="username" id="username" autocomplete="username" required maxlength="20" autofocus>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input name="password" id="password" type="password" autocomplete="current-password" required maxlength="72">
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Log in</button>
+    </form>
+    <p class="auth-switch">New here? <a href="/register">Create an account</a></p>
+  </section>
+</main>
+{{end}}
+{{define "scripts"}}<script type="module" src="/public/js/login.js"></script>{{end}}

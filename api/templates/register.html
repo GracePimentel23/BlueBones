@@ -1,0 +1,41 @@
+{{/*
+  api/templates/register.html
+
+  The sign-up form, with the hidden regToken field.
+*/}}
+
+{{define "content"}}
+<main class="auth-shell">
+  <div class="auth-art" aria-hidden="true">
+    <svg viewBox="0 0 400 300" class="hero-tiles" id="hero-tiles"></svg>
+  </div>
+  <section class="card auth-card">
+    {{template "brand" .}}
+    <h1>Create your account</h1>
+    <p class="muted">Pick a name other players will see in the lobby.</p>
+    <form id="register-form" novalidate>
+      <input type="hidden" name="regToken" id="regToken" value="{{.RegToken}}">
+      <div id="form-error" class="form-error" role="alert" hidden></div>
+      <label class="field">
+        <span>Username</span>
+        <input name="username" id="username" autocomplete="username" required minlength="3" maxlength="20"
+               pattern="[A-Za-z0-9_]{3,20}" autofocus aria-describedby="username-hint">
+        <small id="username-hint" class="hint">3-20 letters, numbers, or underscores.</small>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input name="password" id="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72"
+               aria-describedby="password-hint">
+        <small id="password-hint" class="hint">At least 8 characters.</small>
+      </label>
+      <label class="field">
+        <span>Confirm password</span>
+        <input name="confirmPassword" id="confirmPassword" type="password" autocomplete="new-password" required maxlength="72">
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+  </section>
+</main>
+{{end}}
+{{define "scripts"}}<script type="module" src="/public/js/register.js"></script>{{end}}

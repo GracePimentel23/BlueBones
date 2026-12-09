@@ -1,0 +1,7 @@
+# .gitignore
+#
+# Keeps .env, chat/node_modules/ and .DS_Store out of version control.
+
+.env
+chat/node_modules/
+.DS_Store

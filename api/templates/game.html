@@ -1,0 +1,72 @@
+{{/*
+  api/templates/game.html
+
+  The SVG board, the scoreboard and game chat.
+*/}}
+
+{{define "content"}}
+{{template "topbar" .}}
+<main class="game">
+  <section class="table-wrap">
+    <div id="turn-banner" class="turn-banner" aria-live="polite">Loading game…</div>
+    <div class="table" id="table">
+      <svg id="board" class="board" role="application" aria-label="Dominoes table"
+           xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn btn-secondary" id="btn-draw">Draw</button>
+      <button type="button" class="btn btn-secondary" id="btn-pass">Pass</button>
+      <span class="controls-spacer"></span>
+      <button type="button" class="btn btn-danger-ghost" id="btn-forfeit">End game</button>
+    </div>
+    <p class="help muted small" id="help">Tap a tile to play it. If it fits both ends, tap the glowing end you want, or drag the tile there.</p>
+  </section>
+
+  <aside class="game-side">
+    <section class="panel scoreboard" aria-labelledby="score-h">
+      <h2 id="score-h" class="visually-hidden">Players</h2>
+      <div class="seat" id="seat-opp">
+        <span class="seat-name" id="opp-name">Opponent</span>
+        <span class="seat-meta"><span id="opp-count">0</span> tiles</span>
+      </div>
+      <div class="seat" id="seat-you">
+        <span class="seat-name">{{.Username}} <span class="muted small">(you)</span></span>
+        <span class="seat-meta"><span id="you-pips">0</span> pips in hand</span>
+      </div>
+      <div class="seat seat-bone">
+        <span class="seat-name">Boneyard</span>
+        <span class="seat-meta"><span id="bone-count">0</span> tiles</span>
+      </div>
+    </section>
+    <section class="panel chat-panel" aria-labelledby="gchat-h">
+      <header class="panel-head"><h2 id="gchat-h">Game chat</h2></header>
+      <div class="chat" id="chat"></div>
+    </section>
+  </aside>
+</main>
+
+<dialog id="result-dialog" class="modal" aria-labelledby="result-title">
+  <div class="modal-body">
+    <div id="result-icon" class="result-icon" aria-hidden="true"></div>
+    <h2 id="result-title"></h2>
+    <p id="result-detail" class="muted"></p>
+    <div id="result-hands" class="result-hands"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="result-stay">View board</button>
+      <a class="btn btn-primary" href="/lobby" id="result-lobby">Back to lobby</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="confirm-dialog" class="modal" aria-labelledby="confirm-title">
+  <div class="modal-body">
+    <h2 id="confirm-title">End this game?</h2>
+    <p class="muted">Ending the game counts as a forfeit. Your opponent wins.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="confirm-no">Keep playing</button>
+      <button type="button" class="btn btn-danger" id="confirm-yes">Forfeit</button>
+    </div>
+  </div>
+</dialog>
+{{end}}
+{{define "scripts"}}<script type="module" src="/public/js/game.js"></script>{{end}}

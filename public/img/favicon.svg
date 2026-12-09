@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cb4ff"/>
+      <stop offset="1" stop-color="#3a6fe0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#bg)"/>
+  <!-- A bone-shaped domino: "Blue" pips in navy, "bones" pips in bright blue, like the logo -->
+  <g transform="rotate(-28 32 33)">
+    <g fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5">
+      <circle cx="12" cy="25.5" r="7"/><circle cx="12" cy="40.5" r="7"/>
+      <circle cx="52" cy="25.5" r="7"/><circle cx="52" cy="40.5" r="7"/>
+    </g>
+    <rect x="11" y="23" width="42" height="20" rx="6" fill="#ffffff"/>
+    <line x1="32" y1="26.5" x2="32" y2="39.5" stroke="#bfdbfe" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="19.5" cy="28.5" r="2.9" fill="#1e3a8a"/><circle cx="25.5" cy="37.5" r="2.9" fill="#1e3a8a"/>
+    <circle cx="38" cy="28.5" r="2.9" fill="#3b82f6"/><circle cx="42.5" cy="33" r="2.9" fill="#3b82f6"/><circle cx="47" cy="37.5" r="2.9" fill="#3b82f6"/>
+  </g>
+  <path d="M13 5 Q14 10 19 11 Q14 12 13 17 Q12 12 7 11 Q12 10 13 5 Z" fill="#ffffff"/>
+</svg>
